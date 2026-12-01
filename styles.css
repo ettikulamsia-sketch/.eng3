@@ -1,0 +1,144 @@
+/* styles.css for Kerala Plus One English — Unit V: Tastes and Trails */
+
+:root {
+  --bg-paper: #ffffff;
+  --bg-card: #ffffff;
+  --ink-primary: #000000;
+  --ocean-primary: #0a2540;
+  --ocean-dark: #061829;
+  --border-subtle: rgba(0, 0, 0, 0.22);
+  --border-dashed: rgba(0, 0, 0, 0.2);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-paper);
+  color: var(--ink-primary);
+  font-family: 'Plus Jakarta Sans', 'Noto Sans Malayalam', system-ui, -apple-system, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+/* Chapter Prose & Typography */
+.chapter-prose {
+  font-family: 'Newsreader', 'Noto Sans Malayalam', Georgia, serif;
+  line-height: 2;
+  font-size: 1.125rem;
+  color: var(--ink-primary);
+}
+
+.font-malayalam {
+  font-family: 'Noto Sans Malayalam', sans-serif;
+}
+
+/* Sentence Boxes & Inline Malayalam Meanings */
+.sentence-box {
+  background-color: var(--bg-card);
+  color: var(--ink-primary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.75rem;
+  padding: 0.75rem 1rem;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.sentence-box:hover {
+  border-color: rgba(0, 0, 0, 0.45);
+}
+
+.sentence-meaning {
+  margin-top: 0.55rem;
+  padding-top: 0.55rem;
+  border-top: 1px dashed var(--border-dashed);
+  font-family: 'Noto Sans Malayalam', sans-serif;
+  font-size: 0.98rem;
+  line-height: 1.75;
+  color: var(--ink-primary);
+}
+
+/* Interactive Hover / Tap Words & Terms */
+.hover-term {
+  border-bottom: 1.5px dotted var(--ink-primary);
+  background-color: transparent;
+  color: var(--ink-primary);
+  padding: 0.04rem 0.22rem;
+  border-radius: 0.3rem;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.hover-term:hover,
+.hover-term.active-term {
+  background-color: var(--ink-primary);
+  color: #ffffff;
+  border-bottom-color: var(--ink-primary);
+}
+
+.hover-mode-on .hover-term {
+  background-color: rgba(0, 0, 0, 0.06);
+  border-bottom: 1.5px solid var(--ink-primary);
+  color: var(--ink-primary);
+}
+
+.hover-mode-on .hover-term:hover,
+.hover-mode-on .hover-term.active-term {
+  background-color: var(--ink-primary);
+  color: #ffffff;
+  border-bottom-color: var(--ink-primary);
+}
+
+.hover-word {
+  color: var(--ink-primary);
+}
+
+.hover-word:hover,
+.hover-word.active-term {
+  background-color: var(--ink-primary);
+  color: #ffffff;
+}
+
+/* Hoverable Chapter Title */
+.title-hoverable {
+  cursor: pointer;
+  border-radius: 0.5rem;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.hover-mode-on .title-hoverable:hover,
+.hover-mode-on .title-hoverable.active-term {
+  background-color: var(--ink-primary);
+  color: #ffffff;
+}
+
+/* Floating Meaning Tooltip */
+#meaning-tooltip {
+  position: fixed;
+  z-index: 9999;
+  width: min(350px, calc(100vw - 24px));
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(6px) scale(0.98);
+  transition: opacity 0.15s ease, transform 0.15s ease;
+  white-space: pre-line;
+}
+
+#meaning-tooltip.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Print Styles */
+@media print {
+  header,
+  #chapter-tabs,
+  #meaning-tooltip {
+    display: none !important;
+  }
+
+  .sentence-box {
+    break-inside: avoid;
+    border-color: #000000;
+  }
+}
